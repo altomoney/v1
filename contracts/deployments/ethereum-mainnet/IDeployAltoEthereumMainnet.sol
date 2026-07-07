@@ -45,7 +45,8 @@ enum DeploymentPhase {
     UPGRADE_ALL_MINT_BORROW_MARKETS, // Phase 35: Upgrade every registered AltoMintMarket and AltoBorrowMarket
     SDUSD, // Phase 36: Deploy ProtocolFeeCollector and sDUSD, then seed sDUSD with 1 DUSD from the deployer
     SDUSD_ACTIVATION, // Phase 37: Generate the timelock Safe batch that wires and activates all fee sources
-    USM_REGISTRY_UPDATE // Phase 38: Deploy updated UsmRegistry, migrate USMs, transfer to timelock
+    USM_REGISTRY_UPDATE, // Phase 38: Deploy updated UsmRegistry, migrate USMs, transfer to timelock
+    UPGRADE_STANDARD_USM // Phase 39: Deploy DUSDUsm implementations and log timelock upgrade batch
 }
 
 enum UsmFinalizeMode {

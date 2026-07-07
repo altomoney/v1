@@ -17,7 +17,7 @@ import {Options} from "openzeppelin-foundry-upgrades/Options.sol";
 import {USDC_MAINNET, FRXUSD_MAINNET} from "@alto/deployments/ethereum-mainnet/Constants.sol";
 
 uint256 constant DEPLOYMENT_ID_TO_LOAD = 1765364975;
-DeploymentPhase constant PHASE_TO_DEPLOY = DeploymentPhase.USM_REGISTRY_UPDATE;
+DeploymentPhase constant PHASE_TO_DEPLOY = DeploymentPhase.UPGRADE_STANDARD_USM;
 string constant OUTPUT_DIR = "./contracts/deployments/ethereum-mainnet/output";
 
 contract DeployAltoEthereumMainnetScript is Script {
@@ -604,6 +604,8 @@ contract DeployAltoEthereumMainnetScript is Script {
             _extractContractABI("PegResponsiveExponentialIrm", abiFolder);
         } else if (PHASE_TO_DEPLOY == DeploymentPhase.USM_REGISTRY_UPDATE) {
             _extractContractABI("UsmRegistry", abiFolder);
+        } else if (PHASE_TO_DEPLOY == DeploymentPhase.UPGRADE_STANDARD_USM) {
+            _extractContractABI("DUSDUsm", abiFolder);
         }
 
         console.log("ABIs extracted to:", abiFolder);
