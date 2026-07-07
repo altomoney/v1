@@ -16,7 +16,6 @@ import {IMarket, Position} from "@alto/lending/interfaces/IMarket.sol";
 import {AltoMintMarket} from "@alto/lending/AltoMintMarket.sol";
 import {IStableTokenFacilitator} from "@alto/usm/interfaces/IStableTokenFacilitator.sol";
 import {IMarketRegistry} from "@alto/utils/interfaces/IMarketRegistry.sol";
-import {IUsmRegistry} from "@alto/utils/interfaces/IUsmRegistry.sol";
 import {ProtocolFeeCollectorCommon} from "./ProtocolFeeCollectorCommon.t.sol";
 
 contract ProtocolFeeCollector_Distribute_Test is ProtocolFeeCollectorCommon {
@@ -651,7 +650,7 @@ contract ProtocolFeeCollector_Distribute_Test is ProtocolFeeCollectorCommon {
         _allowBorrowMarket(address(borrowMarket));
         uint256 supplyShares = _supplyBorrowMarket(500 ether);
         bytes memory reason = abi.encodeWithSignature("Error(string)", "USM registry getter failed");
-        vm.mockCallRevert(address(usmRegistry), abi.encodeWithSelector(IUsmRegistry.getUsmList.selector), reason);
+        vm.mockCallRevert(address(usmRegistry), abi.encodeWithSignature("getUsmList()"), reason);
 
         vm.expectRevert(reason);
         collector.distribute();
